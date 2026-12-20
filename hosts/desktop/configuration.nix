@@ -141,10 +141,9 @@
     gaming.enable = true;
     bitwarden.enable = true;
     entertainment.enable = true;
-    3dprint.enable = true;
+    _3dprint.enable = true;
   };
 
-  home-manager.users.brendan = {
-    imports = [ ./home.nix ];
-  }
+  # username set for home manager
+  my.username = "brendan";
 }

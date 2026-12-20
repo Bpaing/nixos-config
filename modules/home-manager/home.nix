@@ -4,6 +4,5 @@
 # Host-specific configurations ~./hosts/[hostname]/home.nix
 
 { config, pkgs, ... }: {
-
   home.stateVersion = "25.11";
 }

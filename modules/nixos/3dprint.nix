@@ -1,9 +1,9 @@
 # ./modules/nixos/3dprint.nix
 { config, lib, pkgs, ... }:
 let
-  cfg = config.my.bundles.3dprint;
+  cfg = config.my.bundles._3dprint;
 in {
-  options.my.bundles.3dprint.enable =
+  options.my.bundles._3dprint.enable =
     lib.mkEnableOption "3D printing apps ";
 
   config = lib.mkIf cfg.enable {

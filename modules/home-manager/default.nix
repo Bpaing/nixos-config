@@ -1,11 +1,20 @@
 # ./homemanager/default.nix
-{ inputs, ... }: {
-  home-manager = {
+{ config, inputs, lib, ... }: {
+  options.my.username = lib.mkOption {
+    type = lib.types.str;
+    description = "primary username for home manager on this host";
+  };
+  config.home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "hm-bak";
-    extraSpecialArgs = { inherit inputs; };
+    extraSpecialArgs = {
+      inherit inputs;
+      username = config.my.username;
+    };
 
-    users.<username> = import ./home.nix;
+    users.${config.my.username} = {
+      imports = [ ./home.nix ];
+    };
   };
 }
