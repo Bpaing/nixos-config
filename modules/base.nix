@@ -1,5 +1,5 @@
 # ~/nixos-config/modules/base.nix
-{ config, pkgs, ... }: {
+{ config, pkgs, lib, ... }: {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   hardware.bluetooth = {
@@ -22,6 +22,7 @@
     vim
     htop
     ripgrep
+    ungoogled-chromium
   ];
 
 }

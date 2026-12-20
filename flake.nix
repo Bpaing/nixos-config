@@ -12,6 +12,7 @@
         system = "x86_64-linux";
         modules = [
           ./modules/base.nix
+          ./modules/hhkb.nix
           #./modules/entertainment.nix
           #./modules/video-editing.nix
           ./hosts/${host}/configuration.nix
@@ -25,3 +26,4 @@
       };
     };
 }
+
