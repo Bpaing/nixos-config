@@ -1,4 +1,4 @@
-# ./modules/gaming.nix
+# ./modules/nixos/gaming.nix
 { config, lib, pkgs, ... }:
 let
   cfg = config.my.bundles.gaming;
@@ -10,6 +10,11 @@ in {
     # Steam
     programs.steam = {
        enable = true;
+       extraCompatPackages = with pkgs; [
+        proton-ge-bin
+       ];
     };
+
+    programs.gamemode.enable = true;
   };
 }

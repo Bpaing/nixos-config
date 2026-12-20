@@ -1,4 +1,4 @@
-# ./modules/hhkb.nix
+# ./modules/nixos/hhkb.nix
 { config, lib, pkgs, ... }:
 let
     cfg = config.my.bundles.hhkb;

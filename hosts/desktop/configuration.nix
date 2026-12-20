@@ -143,4 +143,8 @@
     entertainment.enable = true;
     3dprint.enable = true;
   };
+
+  home-manager.users.brendan = {
+    imports = [ ./home.nix ];
+  }
 }

@@ -1,4 +1,4 @@
-# ./modules/entertainment.nix
+# ./modules/nixos/entertainment.nix
 { config, lib, pkgs, ... }:
 let
   cfg = config.my.bundles.entertainment;

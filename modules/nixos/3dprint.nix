@@ -1,4 +1,4 @@
-# ./modules/3dprint.nix
+# ./modules/nixos/3dprint.nix
 { config, lib, pkgs, ... }:
 let
   cfg = config.my.bundles.3dprint;

@@ -1,4 +1,4 @@
-# ./modules/base.nix
+# ./modules/nixos/base.nix
 { config, pkgs, lib, ... }: {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
