@@ -5,5 +5,6 @@
     ./hhkb.nix
     ./gaming.nix
     ./bitwarden.nix
+    ./entertainment.nix
   ];
 }

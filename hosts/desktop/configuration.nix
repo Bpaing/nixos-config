@@ -140,5 +140,6 @@
     hhkb.enable = true;
     gaming.enable = true;
     bitwarden.enable = true;
+    entertainment.enable = true;
   };
 }
