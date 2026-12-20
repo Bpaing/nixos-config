@@ -141,5 +141,6 @@
     gaming.enable = true;
     bitwarden.enable = true;
     entertainment.enable = true;
+    3dprint.enable = true;
   };
 }

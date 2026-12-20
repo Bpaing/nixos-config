@@ -6,5 +6,6 @@
     ./gaming.nix
     ./bitwarden.nix
     ./entertainment.nix
+    ./3dprint.nix
   ];
 }
