@@ -138,5 +138,7 @@
   # Toggle modules here.
   my.bundles = {
     hhkb.enable = true;
+    gaming.enable = true;
+    bitwarden.enable = true;
   };
 }

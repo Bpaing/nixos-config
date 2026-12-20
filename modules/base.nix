@@ -26,5 +26,4 @@
     ripgrep
     ungoogled-chromium
   ];
-
 }
