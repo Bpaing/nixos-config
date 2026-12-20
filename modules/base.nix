@@ -1,7 +1,8 @@
-# ~/nixos-config/modules/base.nix
+# ./modules/base.nix
 { config, pkgs, lib, ... }: {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+  # Enable bluetooth
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
@@ -17,6 +18,7 @@
   };
   services.blueman.enable = true;
 
+  # default packages shared across all hosts
   environment.systemPackages = with pkgs; [
     git
     vim
