@@ -1,8 +1,6 @@
 # ~/nixos-config/modules/base.nix
 { config, pkgs, ... }: {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nixpkgs.config.allowUnfree = true;
-  time.timeZone = "America/Los_Angeles";
 
   hardware.bluetooth = {
     enable = true;
@@ -26,5 +24,4 @@
     ripgrep
   ];
 
-  system.stateVersion = config.system.stateVersion;
 }
