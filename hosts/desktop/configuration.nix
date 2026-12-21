@@ -144,6 +144,7 @@
     bitwarden.enable = true;
     _3dprint.enable = true;
     notes.enable = true;
+    backup.enable = true;
   };
 
   # username

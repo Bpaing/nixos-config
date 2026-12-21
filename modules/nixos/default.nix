@@ -8,5 +8,6 @@
     ./bitwarden.nix
     ./3dprint.nix
     ./notes.nix
+    ./backup.nix
   ];
 }
