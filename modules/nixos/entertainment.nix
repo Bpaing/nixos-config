@@ -7,7 +7,7 @@ in {
     lib.mkEnableOption "entertainment/social apps";
   config = lib.mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
-      discord
+      vesktop #discord
       spotify
     ];
 
