@@ -13,9 +13,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+
+    #Sleepy Launcher for gaming.nix
+    aagl = {
+      url = "github:ezKea/aagl-gtk-on-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, aagl, ... }@inputs:
     let
       mkHost = host: nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";

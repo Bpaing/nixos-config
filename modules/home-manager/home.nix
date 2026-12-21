@@ -25,6 +25,15 @@
     };
   };
 
+  programs.plasma.kwin.nightLight = {
+    enable = true;
+    mode = "automatic";
+    temperature = {
+      day = 6500;
+      night = 3500;
+    };
+    transitionTime = 30; # minutes
+  };
 
 
   # Git

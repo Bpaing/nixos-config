@@ -12,6 +12,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./games-drive.nix
     ];
 
   # Bootloader.
@@ -83,7 +84,7 @@
   # services.xserver.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.brendan = {
+  users.users.${config.my.username} = {
     isNormalUser = true;
     description = "Brendan Paing";
     extraGroups = [ "networkmanager" "wheel" ];
@@ -146,4 +147,5 @@
 
   # username set for home manager
   my.username = "brendan";
+
 }
