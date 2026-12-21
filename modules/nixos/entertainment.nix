@@ -11,7 +11,7 @@ in {
       spotify
     ];
   };
-    # enable local file discovery in spotify
-    networking.firewall.allowedTCPPorts = [ 57621 ];
-  };
+  # enable local file discovery in spotify
+  networking.firewall.allowedTCPPorts = [ 57621 ];
 }
+
