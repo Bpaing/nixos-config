@@ -135,12 +135,12 @@
 
   # ================ END OF AUTO-GENERATED CONFIG ================
 
-  # Toggle modules here.
+  # Toggle nixos modules here.
   my.bundles = {
     hhkb.enable = true;
     gaming.enable = true;
-    bitwarden.enable = true;
     entertainment.enable = true;
+    bitwarden.enable = true;
     _3dprint.enable = true;
   };
 

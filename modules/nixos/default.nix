@@ -1,11 +1,11 @@
 # ./modules/default.nix
 { ... }: {
-  imports = [ # add to this list whenever a new module is created.
-    ./base.nix
+  imports = [ # add to this list whenever a new nixos module is created.
+    ./system.nix
     ./hhkb.nix
     ./gaming.nix
-    ./bitwarden.nix
     ./entertainment.nix
+    ./bitwarden.nix
     ./3dprint.nix
   ];
 }

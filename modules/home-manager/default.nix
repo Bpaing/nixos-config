@@ -1,5 +1,9 @@
 # ./homemanager/default.nix
-{ config, inputs, lib, ... }: {
+{ config, inputs, lib, ... }:
+let
+  host = config.networking.hostName;
+  hostHomeConfig = ../hosts/${host}/home.nix;
+in {
   options.my.username = lib.mkOption {
     type = lib.types.str;
     description = "primary username for home manager on this host";
@@ -14,7 +18,10 @@
     };
 
     users.${config.my.username} = {
-      imports = [ ./home.nix ];
+      imports = [
+        ./home.nix
+      ] ++ lib.optional (builtins.pathExists hostHomeConfig)
+          hostHomeConfig; #host-specific home manager config
     };
   };
 }

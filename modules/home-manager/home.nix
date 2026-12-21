@@ -3,6 +3,38 @@
 # This home.nix file contains shared settings across all hosts.
 # Host-specific configurations ~./hosts/[hostname]/home.nix
 
-{ config, pkgs, ... }: {
+{ inputs, ... }: {
   home.stateVersion = "25.11";
+
+  imports = [
+    inputs.plasma-manager.homeModules.plasma-manager
+  ];
+
+  # System settings
+  programs.plasma = {
+    enable = true;
+
+    workspace = {
+      lookAndFeel = "org.kde.breezedark.desktop";
+      colorScheme = "BreezeDark";
+      iconTheme = "breeze-dark";
+      cursor = {
+        theme = "Breeze_Light";
+        size = 24;
+      };
+    };
+  };
+
+
+
+  # Git
+  programs.git = {
+    enable = true;
+    settings = {
+      user.name = "Bpaing";
+      user.email = "brendanpaing@gmail.com";
+      init.defaultBranch = "main";
+    };
+  };
 }
+

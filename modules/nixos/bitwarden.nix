@@ -1,4 +1,4 @@
-# ./modules/nixos/bitwarden.nix
+# ./modules/home-manager/bitwarden.nix
 { config, lib, pkgs, ... }:
 let
   cfg = config.my.bundles.bitwarden;

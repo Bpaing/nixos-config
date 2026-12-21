@@ -1,4 +1,7 @@
-# ./modules/nixos/base.nix
+# ./modules/nixos/system.nix
+
+# Use this file for default settings and packages shared across all hosts.
+
 { config, pkgs, lib, ... }: {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -18,12 +21,9 @@
   };
   services.blueman.enable = true;
 
-  # default packages shared across all hosts
   environment.systemPackages = with pkgs; [
-    git
     vim
     htop
     ripgrep
-    ungoogled-chromium
   ];
 }
