@@ -7,5 +7,6 @@
     ./entertainment.nix
     ./bitwarden.nix
     ./3dprint.nix
+    ./notes.nix
   ];
 }

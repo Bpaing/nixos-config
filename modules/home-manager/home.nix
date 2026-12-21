@@ -23,18 +23,26 @@
         size = 24;
       };
     };
-  };
 
-  programs.plasma.kwin.nightLight = {
-    enable = true;
-    mode = "automatic";
-    temperature = {
-      day = 6500;
-      night = 3500;
+    kwin.nightLight = {
+      enable = true;
+      mode = "automatic";
+      temperature = {
+        day = 6500;
+        night = 3000;
+      };
+      transitionTime = 30; # minutes
     };
-    transitionTime = 30; # minutes
-  };
 
+    configFile = {
+      "plasma-localerc" = {
+        Formats = {
+          LANG = "en_US.UTF-8";
+          LC_TIME = "en_GB.UTF-8";
+        };
+      };
+    };
+  };
 
   # Git
   programs.git = {
@@ -45,8 +53,5 @@
       init.defaultBranch = "main";
     };
   };
-
-  # Hyprland
-  wayland.windowManager.hyprland.systemd.enable = false;
 }
 

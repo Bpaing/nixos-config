@@ -20,22 +20,23 @@
     };
   };
 
-  # Hyprland
-  programs.hyprland = {
-    enable = true;
-    withUWSM = true;
-    xwayland.enable = true;
-  };
-  xdg.portal = {
-  enable = true;
-  extraPortals = with pkgs; [ xdg-desktop-portal-hyprland ];
-  };
-
-
   environment.systemPackages = with pkgs; [
-    vim
-    htop
-    ripgrep
-    vivaldi
+    neovim
+    btop
+    fastfetch
+    ghostty
+    tmux
+
+    ungoogled-chromium
   ];
+
+  programs.chromium = {
+    enable = true;
+    extraOpts = {
+      "DefaultSearchProviderEnabled" = true;
+      "DefaultSearchProviderName" = "Google";
+      "DefaultSearchProviderKeyword" = "google.com";
+      "DefaultSearchProviderSearchURL" = "https://www.google.com/search?q={searchTerms}";
+    };
+  };
 }
