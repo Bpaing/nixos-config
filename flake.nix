@@ -4,6 +4,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -13,11 +14,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, nixos-hardware, ... }@inputs:
     let
-      mkHost = host: nixpkgs.lib.nixosSystem {
+      mkHost = { host, extraModules ? [ ] }: nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
@@ -25,12 +27,19 @@
           ./modules/nixos
           ./modules/home-manager
           home-manager.nixosModules.home-manager
-        ];
+        ] ++ extraModules;
       };
     in {
       nixosConfigurations = {
-        desktop = mkHost "desktop";
-        #laptop  = mkHost "laptop";
+        desktop = mkHost {
+          host = "desktop";
+        };
+        laptop  = mkHost {
+          host = "laptop";
+          extraModules = [
+            nixos-hardware.nixosModules.framework-13-7040-amd
+          ];
+        };
         #server  = mkHost "server";
       };
     };
