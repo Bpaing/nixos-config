@@ -45,5 +45,8 @@
       init.defaultBranch = "main";
     };
   };
+
+  # Hyprland
+  wayland.windowManager.hyprland.systemd.enable = false;
 }
 

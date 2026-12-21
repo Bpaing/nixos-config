@@ -145,7 +145,7 @@
     _3dprint.enable = true;
   };
 
-  # username set for home manager
+  # username
   my.username = "brendan";
 
 }
