@@ -2,7 +2,7 @@
 { inputs, ... }:
 {
   flake.modules.homeManager.base = { pkgs, ... }: {
-    home.stateVersion = "25.11";
+    home.stateVersion = "27.05";
 
     imports = [
       inputs.plasma-manager.homeModules.plasma-manager

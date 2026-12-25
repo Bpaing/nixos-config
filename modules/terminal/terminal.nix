@@ -14,5 +14,7 @@ in
       homeManager.yazi
       homeManager.gh-dash
     ];
+
+    programs.bash.enable = true;
   };
 }
