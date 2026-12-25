@@ -6,7 +6,7 @@ in {
   options.my.bundles.entertainment.enable =
     lib.mkEnableOption "entertainment/social apps";
   config = lib.mkIf cfg.enable {
-    environment.systemPackages = with pkgs; [
+    environment.systemPackages= with pkgs; [
       vesktop #discord
       spotify
     ];

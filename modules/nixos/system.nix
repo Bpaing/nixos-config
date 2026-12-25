@@ -20,23 +20,20 @@
     };
   };
 
-  environment.systemPackages = with pkgs; [
-    neovim
-    btop
-    fastfetch
-    ghostty
-    tmux
-
-    ungoogled-chromium
-  ];
+  # browsers
+  programs.firefox.enable = true;
 
   programs.chromium = {
-    enable = true;
-    extraOpts = {
+      enable = true;
+      extraOpts = {
       "DefaultSearchProviderEnabled" = true;
       "DefaultSearchProviderName" = "Google";
       "DefaultSearchProviderKeyword" = "google.com";
       "DefaultSearchProviderSearchURL" = "https://www.google.com/search?q={searchTerms}";
-    };
+      };
   };
+
+  environment.systemPackages = with pkgs; [
+    btop
+  ];
 }

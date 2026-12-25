@@ -3,7 +3,7 @@
 # This home.nix file contains shared settings across all hosts.
 # Host-specific configurations ~./hosts/[hostname]/home.nix
 
-{ inputs, ... }: {
+{ inputs, pkgs, ... }: {
   home.stateVersion = "25.11";
 
   imports = [
@@ -53,5 +53,9 @@
       init.defaultBranch = "main";
     };
   };
+
+  home.packages = [
+    inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
 }
 

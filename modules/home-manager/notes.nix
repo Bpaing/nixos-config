@@ -1,4 +1,4 @@
-# ./modules/nixos/notes.nix
+# ./modules/home-manager/notes.nix
 { config, lib, pkgs, ... }:
 let
   cfg = config.my.bundles.notes;
@@ -7,7 +7,7 @@ in {
     lib.mkEnableOption "note syncing across multiple devices";
 
   config = lib.mkIf cfg.enable {
-    environment.systemPackages = with pkgs; [
+    home.packages = with pkgs; [
       simplenote
     ];
   };

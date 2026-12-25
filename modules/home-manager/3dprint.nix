@@ -1,4 +1,4 @@
-# ./modules/nixos/3dprint.nix
+# ./modules/home-manager/3dprint.nix
 { config, lib, pkgs, ... }:
 let
   cfg = config.my.bundles._3dprint;
@@ -7,7 +7,7 @@ in {
     lib.mkEnableOption "3D printing apps ";
 
   config = lib.mkIf cfg.enable {
-    environment.systemPackages = with pkgs; [
+    home.packages = with pkgs; [
       orca-slicer
     ];
   };

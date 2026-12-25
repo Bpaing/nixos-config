@@ -32,7 +32,7 @@
   # Set your time zone.
   time.timeZone = "America/Los_Angeles";
 
-  # Select internationalisation properties.
+  # Select internationalisation properties.s
   i18n.defaultLocale = "en_US.UTF-8";
 
   i18n.extraLocaleSettings = {
@@ -44,7 +44,7 @@
     LC_NUMERIC = "en_US.UTF-8";
     LC_PAPER = "en_US.UTF-8";
     LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_GB.UTF-8";
+    LC_TIME = "en_US.UTF-8";
   };
 
   # Enable the X11 windowing system.
@@ -140,11 +140,15 @@
   my.bundles = {
     hhkb.enable = true;
     gaming.enable = true;
+    backup.enable = true;
     entertainment.enable = true;
+  };
+
+  # Toggle home-manager modules here.
+  home-manager.users.${config.my.username}.my.bundles = {
+    notes.enable = true;
     bitwarden.enable = true;
     _3dprint.enable = true;
-    notes.enable = true;
-    backup.enable = true;
   };
 
   # username

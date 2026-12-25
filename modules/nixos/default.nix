@@ -2,12 +2,11 @@
 { ... }: {
   imports = [ # add to this list whenever a new nixos module is created.
     ./system.nix
+
+    #toggleable bundles
     ./hhkb.nix
     ./gaming.nix
-    ./entertainment.nix
-    ./bitwarden.nix
-    ./3dprint.nix
-    ./notes.nix
     ./backup.nix
+    ./entertainment.nix
   ];
 }

@@ -14,10 +14,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-
+    nvf.url = "github:notashelf/nvf";
   };
 
-  outputs = { self, nixpkgs, home-manager, nixos-hardware, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, nixos-hardware, nvf, ... }@inputs:
     let
       mkHost = { host, extraModules ? [ ] }: nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -42,5 +42,11 @@
         };
         #server  = mkHost "server";
       };
+
+      packages."x86_64-linux".default =
+        (nvf.lib.neovimConfiguration {
+          pkgs = nixpkgs.legacyPackages."x86_64-linux";
+          modules = [ ./modules/nvf-configuration.nix ];
+        }).neovim;
     };
 }

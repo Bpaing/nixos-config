@@ -2,7 +2,7 @@
 { config, inputs, lib, ... }:
 let
   host = config.networking.hostName;
-  hostHomeConfig = ../hosts/${host}/home.nix;
+  hostHomeConfig = ../../hosts/${host}/home.nix;
 in {
   options.my.username = lib.mkOption {
     type = lib.types.str;
@@ -20,6 +20,12 @@ in {
     users.${config.my.username} = {
       imports = [
         ./home.nix
+        ./terminal
+
+        #toggleable bundles
+        ./3dprint.nix
+        ./bitwarden.nix
+        ./notes.nix
       ] ++ lib.optional (builtins.pathExists hostHomeConfig)
           hostHomeConfig; #host-specific home manager config
     };
