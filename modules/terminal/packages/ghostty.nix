@@ -1,4 +1,4 @@
-# modules/ghostty.nix
+# ./modules/terminal/packages/ghostty.nix
 { ... }:
 {
   flake.modules.homeManager.ghostty = { pkgs, ... }: {

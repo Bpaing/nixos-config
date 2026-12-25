@@ -30,16 +30,11 @@ in
           homeManager.base
           ./_files/home.nix
 
+          homeManager.terminal
           homeManager.notes
           homeManager.bitwarden
           homeManager.entertainment
           # homeManager._3dprint
-
-          # terminal/
-          homeManager.nvf
-          homeManager.ghostty
-          homeManager.fastfetch
-          homeManager.tmux
         ];
       })
     ];

@@ -1,4 +1,4 @@
-# modules/tmux.nix
+# ./modules/terminal/packages/tmux.nix
 { ... }:
 {
   flake.modules.homeManager.tmux = { pkgs, ... }: {

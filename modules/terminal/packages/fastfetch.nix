@@ -1,4 +1,4 @@
-# ./modules/fastfetch.nix
+# ./modules/terminal/packages/fastfetch.nix
 { ... }: {
   flake.modules.homeManager.fastfetch = { ... }: {
     programs.bash.enable = true;
