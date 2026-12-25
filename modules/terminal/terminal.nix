@@ -12,7 +12,7 @@ in
       homeManager.tmux
       homeManager.nh
       homeManager.yazi
-      homeManager.gh-dash
+      homeManager.lazygit
     ];
 
     programs.bash.enable = true;
