@@ -14,5 +14,6 @@
     home.packages = [
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
+    home.sessionVariables.EDITOR = "nvim";
   };
 }

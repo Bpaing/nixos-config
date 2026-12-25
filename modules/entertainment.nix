@@ -1,15 +1,15 @@
 # ./modules/entertainment.nix
 { ... }:
 {
-  flake.modules.nixos.entertainment = { ... }: {
+  flake.modules.nixos.entertainment = { config, pkgs, ... }: {
     # Enable local file discovery in Spotify
     networking.firewall.allowedTCPPorts = [ 57621 ];
-  };
 
-  flake.modules.homeManager.entertainment = { pkgs, ... }: {
-    home.packages = with pkgs; [
-      vesktop
-      spotify
-    ];
+    home-manager.users.${config.my.username} = {
+      home.packages = with pkgs; [
+        vesktop
+        spotify
+      ];
+    };
   };
 }

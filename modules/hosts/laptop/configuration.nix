@@ -12,6 +12,7 @@ in
       inputs.home-manager.nixosModules.home-manager
 
       nixos.core
+      nixos.browser
       nixos.backup
       nixos.entertainment
       # nixos.gaming
@@ -33,7 +34,6 @@ in
           homeManager.terminal
           homeManager.notes
           homeManager.bitwarden
-          homeManager.entertainment
           # homeManager._3dprint
         ];
       })

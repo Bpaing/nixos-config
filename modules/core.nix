@@ -76,18 +76,6 @@
         pulse.enable = true;
       };
 
-      # Browsers & base packages
-      programs.firefox.enable = true;
-      programs.chromium = {
-        enable = true;
-        extraOpts = {
-          "DefaultSearchProviderEnabled" = true;
-          "DefaultSearchProviderName" = "Google";
-          "DefaultSearchProviderKeyword" = "google.com";
-          "DefaultSearchProviderSearchURL" = "https://www.google.com/search?q={searchTerms}";
-        };
-      };
-
       environment.systemPackages = with pkgs; [
         btop
       ];
