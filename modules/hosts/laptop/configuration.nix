@@ -1,9 +1,58 @@
+# modules/hosts/laptop/configuration.nix
+{ self, inputs, ... }:
+let
+  inherit (self.modules) nixos homeManager;
+in
+{
+  flake.nixosConfigurations.laptop = inputs.nixpkgs.lib.nixosSystem {
+    specialArgs = { inherit inputs; };
+    modules = [
+      ./_files/hardware-configuration.nix
+      inputs.nixos-hardware.nixosModules.framework-13-7040-amd
+      inputs.home-manager.nixosModules.home-manager
+
+      nixos.core
+      nixos.backup
+      nixos.entertainment
+      # nixos.gaming
+      # nixos.hhkb
+
+      ({ config, ... }: {
+        networking.hostName = "BPFW2726";
+        system.stateVersion = "25.11";
+
+        # Laptop-specific hardware services
+        services.fprintd.enable = true;
+        services.fwupd.enable = true;
+        services.libinput.touchpad.naturalScrolling = true;
+
+        home-manager.users.${config.my.username}.imports = [
+          homeManager.base
+          ./_files/home.nix
+
+          homeManager.notes
+          homeManager.bitwarden
+          homeManager.entertainment
+          # homeManager._3dprint
+
+          # terminal/
+          homeManager.nvf
+          homeManager.ghostty
+          homeManager.fastfetch
+          homeManager.tmux
+        ];
+      })
+    ];
+  };
+}
+
+/*
 { config, pkgs, ... }:
 
 {
   imports =
     [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
+      ./_hardware/hardware-configuration.nix
     ];
 
   # Bootloader.
@@ -108,3 +157,4 @@
   # username
   my.username = "brendan";
 }
+*/
