@@ -20,6 +20,28 @@
 
       nix.enable = true;
     };
+    
+    autopairs.nvim-autopairs = {
+      enable = true;
+      setupOpts = {
+        map_cr = true;
+      };
+    };
+    
+    options = {
+      expandtab = true;
+      tabstop = 2;
+      softtabstop = 2;
+      shiftwidth = 2;
+
+      autoindent = true;
+      smartindent = true;
+
+      wrap = true;
+      linebreak = true;
+      breakindent = true;
+      breakindentopt = "shift:2";
+    };
   };
 
 }
