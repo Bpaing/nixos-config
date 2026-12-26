@@ -1,9 +1,8 @@
-# modules/terminal/terminal.nix
+# ./modules/terminal/terminal.nix
 { self, ... }:
 let
   inherit (self.modules) homeManager;
-in
-{
+in {
   flake.modules.homeManager.terminal = {
     imports = [
       homeManager.nvf

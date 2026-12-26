@@ -28,38 +28,5 @@
         (import-tree ./modules)
       ];
   };
-  /*
-  outputs = { self, nixpkgs, home-manager, nixos-hardware, nvf, ... }@inputs:
-    let
-      mkHost = { host, extraModules ? [ ] }: nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./hosts/${host}/configuration.nix
-          ./modules/nixos
-          ./modules/home-manager
-          home-manager.nixosModules.home-manager
-        ] ++ extraModules;
-      };
-    in {
-      nixosConfigurations = {
-        desktop = mkHost {
-          host = "desktop";
-        };
-        laptop  = mkHost {
-          host = "laptop";
-          extraModules = [
-            nixos-hardware.nixosModules.framework-13-7040-amd
-          ];
-        };
-        #server  = mkHost "server";
-      };
-
-      packages."x86_64-linux".default =
-        (nvf.lib.neovimConfiguration {
-          pkgs = nixpkgs.legacyPackages."x86_64-linux";
-          modules = [ ./modules/nvf-configuration.nix ];
-        }).neovim;
-    };
-  */
 }
+

@@ -1,4 +1,4 @@
-# modules/hhkb.nix
+# ./modules/devices/hhkb.nix
 { ... }: {
   flake.modules.nixos.hhkb = { ... }: {
     services.udev.extraRules = ''

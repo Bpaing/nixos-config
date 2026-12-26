@@ -1,3 +1,4 @@
+# ./modules/apps/browser.nix
 { ... }: {
   flake.modules.nixos.browser = { config, ... }: {
     programs.chromium = {

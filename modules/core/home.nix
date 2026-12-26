@@ -1,6 +1,5 @@
-# ./modules/home.nix
-{ inputs, ... }:
-{
+# ./modules/core/home.nix
+{ inputs, ... }: {
   flake.modules.homeManager.base = { pkgs, ... }: {
     home.stateVersion = "27.05";
 

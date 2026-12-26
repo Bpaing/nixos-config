@@ -1,4 +1,4 @@
-# ./modules/gaming.nix
+# ./modules/gaming/gaming.nix
 { ... }: {
   flake.modules.nixos.gaming = { pkgs, ... }: {
     programs.steam = {

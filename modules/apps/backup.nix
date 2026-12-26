@@ -1,4 +1,4 @@
-# ./modules/backup.nix
+# ./modules/apps/backup.nix
 
 # Tools for data backup locally and on cloud.
 { ... }: {

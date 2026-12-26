@@ -1,6 +1,5 @@
-# ./modules/nvf.nix
-{ inputs, ... }:
-{
+# ./modules/terminal/editors/nvf.nix
+{ inputs, ... }: {
   # Standalone package (for `nix run .`, `nix build .`, or non-NixOS systems)
   perSystem = { pkgs, ... }: {
     packages.default = (inputs.nvf.lib.neovimConfiguration {

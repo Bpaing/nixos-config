@@ -1,4 +1,4 @@
-# ./hosts/laptop/home.nix
+# ./modules/hosts/laptop/_files/home.nix
 { ... }: {
   programs.plasma = {
     enable = true;

@@ -1,9 +1,8 @@
-# modules/hosts/laptop/configuration.nix
+# ./modules/hosts/laptop/configuration.nix
 { self, inputs, ... }:
 let
   inherit (self.modules) nixos homeManager;
-in
-{
+in {
   flake.nixosConfigurations.laptop = inputs.nixpkgs.lib.nixosSystem {
     specialArgs = { inherit inputs; };
     modules = [

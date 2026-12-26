@@ -1,6 +1,5 @@
-# ./modules/entertainment.nix
-{ ... }:
-{
+# ./modules/media/entertainment.nix
+{ ... }: {
   flake.modules.nixos.entertainment = { config, pkgs, ... }: {
     # Enable local file discovery in Spotify
     networking.firewall.allowedTCPPorts = [ 57621 ];

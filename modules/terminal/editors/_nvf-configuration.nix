@@ -1,4 +1,4 @@
-# ./modules/nvf-configuration.nix
+# ./modules/terminal/editors/_nvf-configuration.nix
 
 # This is a standalone configuration that can be used
 # outside of NixOS and Home Manager modules.
