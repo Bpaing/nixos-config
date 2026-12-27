@@ -1,4 +1,4 @@
-# ./modules/desktop-environment/packages/niri.nix
+# ./modules/desktop-environment/pkgs/niri.nix
 { inputs, ... } : {
   flake.modules.nixos.niri = { pkgs, lib, ... } : {
     nixpkgs.overlays = [ inputs.niri.overlays.niri ];

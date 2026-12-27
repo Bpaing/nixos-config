@@ -12,6 +12,7 @@ in {
 
       nixos.core
       # nixos.desktop-environment
+      nixos.diagnostics
       nixos.browser
       nixos.zsh
       nixos.backup

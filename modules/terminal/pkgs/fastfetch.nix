@@ -1,4 +1,4 @@
-# ./modules/terminal/packages/fastfetch.nix
+# ./modules/terminal/pkgs/fastfetch.nix
 { ... }: {
   flake.modules.homeManager.fastfetch = { ... }: {
     programs.fastfetch = {

@@ -1,4 +1,4 @@
-# ./modules/media/entertainment.nix
+# ./modules/apps/entertainment.nix
 { ... }: {
   flake.modules.nixos.entertainment = { config, pkgs, ... }: {
     # Enable local file discovery in Spotify

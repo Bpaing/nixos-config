@@ -75,10 +75,6 @@
         pulse.enable = true;
       };
 
-      environment.systemPackages = with pkgs; [
-        btop
-      ];
-
       # Shared user account
       my.username = "brendan";
       users.users.${config.my.username} = {

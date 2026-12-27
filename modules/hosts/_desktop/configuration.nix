@@ -12,6 +12,7 @@ in
       inputs.home-manager.nixosModules.home-manager
 
       nixos.core
+      nixos.diagnostics
       nixos.browser
       nixos.zsh
       nixos.backup

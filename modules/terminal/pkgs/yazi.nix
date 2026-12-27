@@ -1,4 +1,4 @@
-# ./modules/terminal/packages/yazi.nix
+# ./modules/terminal/pkgs/yazi.nix
 { ... }: {
   flake.modules.homeManager.yazi = { ... }: {
     programs.yazi = {
