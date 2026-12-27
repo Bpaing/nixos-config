@@ -34,6 +34,7 @@ in {
           ./_files/home.nix
 
           homeManager.terminal
+          homeManager.media
           homeManager.notes
           homeManager.bitwarden
           # homeManager._3dprint
