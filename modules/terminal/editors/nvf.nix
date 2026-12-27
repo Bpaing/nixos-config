@@ -12,6 +12,7 @@
   flake.modules.homeManager.nvf = { pkgs, ... }: {
     home.packages = [
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.default
+      pkgs.wl-clipboard # ensure system clipboard is accessible by nvim
     ];
     home.sessionVariables.EDITOR = "nvim";
   };

@@ -13,6 +13,7 @@ in
 
       nixos.core
       nixos.browser
+      nixos.zsh
       nixos.backup
       nixos.entertainment
       nixos.gaming

@@ -11,7 +11,9 @@ in {
       inputs.home-manager.nixosModules.home-manager
 
       nixos.core
+      # nixos.desktop-environment
       nixos.browser
+      nixos.zsh
       nixos.backup
       nixos.entertainment
       # nixos.gaming

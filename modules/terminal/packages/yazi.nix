@@ -1,9 +1,9 @@
 # ./modules/terminal/packages/yazi.nix
 { ... }: {
-  flake.modules.homeManager.yazi = { pkgs, ... }: {
+  flake.modules.homeManager.yazi = { ... }: {
     programs.yazi = {
       enable = true;
-      enableBashIntegration = true;
+      enableZshIntegration = true;
     };
   };
 }

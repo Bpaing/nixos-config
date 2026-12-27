@@ -41,6 +41,8 @@
       linebreak = true;
       breakindent = true;
       breakindentopt = "shift:2";
+
+      clipboard = "unnamedplus";
     };
   };
 

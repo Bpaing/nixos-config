@@ -13,7 +13,5 @@ in {
       homeManager.yazi
       homeManager.lazygit
     ];
-
-    programs.bash.enable = true;
   };
 }
