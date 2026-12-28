@@ -209,22 +209,6 @@
         "type": "github"
       }
     },
-    "noctalia-nvim": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1779610350,
-        "narHash": "sha256-dUopp8dhtiwP+azDS5o9ISY+AcmTl3a6/YWSBkiF/Gs=",
-        "owner": "keremimo",
-        "repo": "noctalia.nvim",
-        "rev": "2d8d2519b8088817ddc45b644ffaf5052acdadfb",
-        "type": "github"
-      },
-      "original": {
-        "owner": "keremimo",
-        "repo": "noctalia.nvim",
-        "type": "github"
-      }
-    },
     "noctalia-official-plugins": {
       "flake": false,
       "locked": {
@@ -293,7 +277,6 @@
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",
         "noctalia-community-plugins": "noctalia-community-plugins",
-        "noctalia-nvim": "noctalia-nvim",
         "noctalia-official-plugins": "noctalia-official-plugins",
         "nvf": "nvf",
         "plasma-manager": "plasma-manager",
