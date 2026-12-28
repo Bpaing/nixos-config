@@ -13,7 +13,7 @@ let
   communityMap = {
     # spicetify-noctalia = false;
     pywalfox = hmProgram.firefox.enable or false;
-    neovim = true; # TBD figure out how to evaluate when nvf config is installed 
+    neovim = true; #TBD figure out how to map this to nvf config 
     # steam = hmProgram.steam.enable or false;
     fastfetch = hmProgram.fastfetch.enable or false;
     # qbittorrent = false;
