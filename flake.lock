@@ -41,11 +41,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798366254,
-        "narHash": "sha256-ch9pyThdDWHOs9VjXe6V+c+N6cGraKo5vWpSzxM32To=",
+        "lastModified": 1798411770,
+        "narHash": "sha256-Fq6dx5k1qIfEomYQ8AI6b6bGb654LTu9h2vHEw7RZeE=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e05b268846553278ff4a10ab21686c80ccd9547a",
+        "rev": "3162f22b2dec3fb49ae04d8b03f50a3cc251f086",
         "type": "github"
       },
       "original": {
@@ -160,6 +160,87 @@
         "url": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz"
       }
     },
+    "nixpkgs_4": {
+      "locked": {
+        "lastModified": 1798133650,
+        "narHash": "sha256-ejmD5mC0S2N2E7mJDaY4AW9CZSJ1CThjysHPc/swVrg=",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1151249.cdaea047fcab/nixexprs.tar.xz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+      }
+    },
+    "noctalia": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798370897,
+        "narHash": "sha256-JXM0ILeGxGYvsKJq0BWAog8u10eqSdiAPlAJWL3Ufx0=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
+        "rev": "d928fbf17a70f2def86da95146f9731d171cb68a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
+        "type": "github"
+      }
+    },
+    "noctalia-community-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797431404,
+        "narHash": "sha256-cJDeFpjLFszUTJ5JPPT2T3RWjtG10Vxiuc1Yy/8shgM=",
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "rev": "2aa247e8fcfee57e520048e02eca3e33dfebfe67",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "type": "github"
+      }
+    },
+    "noctalia-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1779610350,
+        "narHash": "sha256-dUopp8dhtiwP+azDS5o9ISY+AcmTl3a6/YWSBkiF/Gs=",
+        "owner": "keremimo",
+        "repo": "noctalia.nvim",
+        "rev": "2d8d2519b8088817ddc45b644ffaf5052acdadfb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "keremimo",
+        "repo": "noctalia.nvim",
+        "type": "github"
+      }
+    },
+    "noctalia-official-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798418884,
+        "narHash": "sha256-GyZkDuklJnHnSgdqtuKFBdY5MaYyI9sPnY5NoExIKdU=",
+        "owner": "noctalia-dev",
+        "repo": "official-plugins",
+        "rev": "d970c00ad135fa53a81576964180883dc93db920",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "official-plugins",
+        "type": "github"
+      }
+    },
     "nvf": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -210,8 +291,53 @@
         "import-tree": "import-tree",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
+        "noctalia": "noctalia",
+        "noctalia-community-plugins": "noctalia-community-plugins",
+        "noctalia-nvim": "noctalia-nvim",
+        "noctalia-official-plugins": "noctalia-official-plugins",
         "nvf": "nvf",
-        "plasma-manager": "plasma-manager"
+        "plasma-manager": "plasma-manager",
+        "umbriel": "umbriel"
+      }
+    },
+    "umbriel": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_4",
+        "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
+      },
+      "locked": {
+        "lastModified": 1798417468,
+        "narHash": "sha256-9DFK6RxO7muyG/6LtCWwOEXcfkdoBhnDildI+GOrVK8=",
+        "owner": "noctalia-dev",
+        "repo": "umbriel",
+        "rev": "658c3dde622848d3c6e0fe5f059bb731941031bc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "umbriel",
+        "type": "github"
+      }
+    },
+    "xdg-desktop-portal-umbriel": {
+      "inputs": {
+        "nixpkgs": [
+          "umbriel",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798359760,
+        "narHash": "sha256-QjYOiFXHAmVCUhVKnMhQL8huSvxVUyP1awxh7YjVk1w=",
+        "owner": "noctalia-dev",
+        "repo": "xdg-desktop-portal-umbriel",
+        "rev": "8ee4078cd2c2331d70c95b280a88d7cb1c5537ff",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "xdg-desktop-portal-umbriel",
+        "type": "github"
       }
     }
   },

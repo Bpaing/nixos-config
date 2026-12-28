@@ -38,6 +38,10 @@
         };
       };
 
+      # Power-profile & Battery
+      services.power-profiles-daemon.enable = true;
+      services.upower.enable = true;
+
       # Time & Locale
       time.timeZone = "America/Los_Angeles";
       i18n.defaultLocale = "en_US.UTF-8";
@@ -61,7 +65,10 @@
           variant = "";
         };
       };
-      services.displayManager.sddm.enable = true;
+      services.displayManager.sddm = {
+        enable = true;
+        wayland.enable = true;
+      };
       services.desktopManager.plasma6.enable = true;
 
       # Printing & Audio

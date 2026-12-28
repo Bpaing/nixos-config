@@ -6,7 +6,7 @@ in {
   flake.modules.nixos.desktop-environment = {
     imports = [
       nixos.noctalia
-      nixos.niri
+      nixos.umbriel
     ];
   };
 }

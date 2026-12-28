@@ -1,4 +1,4 @@
-# ./modules/hosts/desktop/configuration.nix
+# ./hosts/desktop/configuration.nix
 { self, inputs, ... }:
 let
   inherit (self.modules) nixos homeManager;

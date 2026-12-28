@@ -1,4 +1,4 @@
-# ./modules/hosts/laptop/configuration.nix
+# ./hosts/laptop/configuration.nix
 { self, inputs, ... }:
 let
   inherit (self.modules) nixos homeManager;
@@ -11,7 +11,7 @@ in {
       inputs.home-manager.nixosModules.home-manager
 
       nixos.core
-      # nixos.desktop-environment
+      nixos.desktop-environment
       nixos.diagnostics
       nixos.browser
       nixos.zsh
