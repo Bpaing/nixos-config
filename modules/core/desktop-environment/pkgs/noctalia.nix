@@ -1,4 +1,4 @@
-# ./modules/desktop-environment/pkgs/noctalia.nix
+# ./modules/core/desktop-environment/pkgs/noctalia.nix
 { inputs, ... }: {
   flake.modules.nixos.noctalia = { config, pkgs, ... }: {
     home-manager.users.${config.my.username} = {
@@ -9,7 +9,8 @@
 
       programs.noctalia = {
         enable = true;
-        
+        systemd.enable = true;
+
         extraPackages = with pkgs; [
           python3
           python3Packages.tomlkit

@@ -1,4 +1,4 @@
-# ./modules/desktop-environment/pkgs/umbriel.nix
+# ./modules/core/desktop-environment/pkgs/umbriel.nix
 { inputs, ... }:
 let
   umbrielConfig = builtins.fromTOML (builtins.readFile ./umbriel.toml);

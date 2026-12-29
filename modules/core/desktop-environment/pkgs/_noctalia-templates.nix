@@ -6,7 +6,7 @@ let
     # cava = hmProgram.cava.enable or false;
     umbriel = hmProgram.umbriel.enable or false;
     btop = hmProgram.btop.enable or false;
-    # luciole = hmProgram.luciole.enable or false;
+    luciole = hmProgram.luciole.enable or false;
     ghostty = hmProgram.ghostty.enable or false;
   };
 
@@ -14,7 +14,7 @@ let
     # spicetify-noctalia = false;
     pywalfox = hmProgram.firefox.enable or false;
     neovim = true; #TBD figure out how to map this to nvf config 
-    # steam = hmProgram.steam.enable or false;
+    steam = hmProgram.steam.enable or false;
     fastfetch = hmProgram.fastfetch.enable or false;
     # qbittorrent = false;
     lazygit = hmProgram.lazygit.enable or false;

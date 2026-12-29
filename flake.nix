@@ -3,18 +3,21 @@
   description = "Dendritic NixOS configuration";
 
   inputs = {
+    # nix
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
         nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    plasma-manager = {
-      url = "github:nix-community/plasma-manager";
+    flake-parts.url = "github:hercules-ci/flake-parts";
+    import-tree.url = "github:vic/import-tree";
+
+    # desktop environment
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
     };
-    noctalia.url = "github:noctalia-dev/noctalia/cachix"; 
     noctalia-official-plugins = {
       url = "github:noctalia-dev/official-plugins";
       flake = false;
@@ -23,11 +26,13 @@
       url = "github:noctalia-dev/community-plugins";
       flake = false;
     };
+    noctalia.url = "github:noctalia-dev/noctalia/cachix"; 
     umbriel.url = "github:noctalia-dev/umbriel/cachix"; 
+    luciole.url = "github:noctalia-dev/luciole/cachix"; 
+    
+    
+    # neovim
     nvf.url = "github:notashelf/nvf";
-
-    flake-parts.url = "github:hercules-ci/flake-parts";
-    import-tree.url = "github:vic/import-tree";
   };
 
   outputs = inputs@{ flake-parts, import-tree, ... }:

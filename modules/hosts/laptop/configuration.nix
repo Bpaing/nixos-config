@@ -17,7 +17,7 @@ in {
       nixos.zsh
       nixos.backup
       nixos.entertainment
-      # nixos.gaming
+      nixos.gaming
       # nixos.hhkb
 
       ({ config, ... }: {

@@ -57,20 +57,6 @@
         LC_TIME = "en_US.UTF-8";
       };
 
-      # Desktop environment (X11 + SDDM + Plasma 6)
-      services.xserver = {
-        enable = true;
-        xkb = {
-          layout = "us";
-          variant = "";
-        };
-      };
-      services.displayManager.sddm = {
-        enable = true;
-        wayland.enable = true;
-      };
-      services.desktopManager.plasma6.enable = true;
-
       # Printing & Audio
       services.printing.enable = true;
       services.pulseaudio.enable = false;
