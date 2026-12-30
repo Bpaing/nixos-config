@@ -45,28 +45,31 @@
           control_center = {
             sidebar_section = "none";
           };
-          idle.behavior = {
-            location.auto_locate = true;
-            lock = {
-              enabled = true;
-              time = 900;
-              action = "lock";
+          idle = {
+            behavior = {
+              lock = {
+                action = "lock";
+                enabled = true;
+                timeout = 900.0;
+              };
+              lock-and-suspend = {
+                action = "lock_and_suspend";
+                enabled = true;
+                timeout = 3600.0;
+              };
+              screen-off = {
+                action = "screen_off";
+                enabled = true;
+                timeout = 60.0;
+              };
             };
-            nightlight = {
-              enabled = true;
-              temperature_day = 6500;
-              temperature_night = 3000;
-            };
-            screen-off = {
-              enabled = true;
-              time = 180;
-              action = "screen_off";
-            };
-            suspend = {
-              enabled = true;
-              time = 3600;
-              action = "lock_and_suspend";
-            };
+            behavior_order = [ "lock" "screen-off" "lock-and-suspend" ];
+          };
+          location.auto_locate = true;
+          nightlight = {
+            enabled = true;
+            temperature_day = 6500;
+            temperature_night = 3000;
           };
           plugins = {
             enabled = [
@@ -76,7 +79,7 @@
               "vn1k/icons"
               "dmopp/settings-to-nix"
             ];
-            sources = [
+            source = [
               {
                 name = "official";
                 kind = "path";
@@ -91,17 +94,8 @@
               }
             ];
           };
-          plugin_settings = {
-            "noctalia/wallhaven" = {
-              browser_open_near_click = true;
-              download_dir = "/home/${config.my.username}/Pictures/wallpaper";
-            };
-          };
           shell = {
             animation.speed = 2.0;
-            control_center = {
-              sidebar_section = "none";
-            };
             greeter_sync.auto_sync = true;
             launcher = {
               default_view = "pinned";
@@ -122,7 +116,6 @@
             transition = [ "diamond" "disc" "honeycomb" "pixel" ];
           };
           widget = {
-            bar.type = "noctalia/umbriel-companion:bar";
             battery.show_label = false;
             media = {
               artist_first = true;
@@ -130,8 +123,6 @@
             };
             network.show_label = false;
             volume.show_label = false;
-            wallhaven.type = "noctalia/wallhaven:wallhaven";
-            widget.type = "vn1k/icons:widget";
             workspaces.show_labels = false;
           };
         };
