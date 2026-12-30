@@ -1,25 +1,45 @@
 # ./modules/desktop-environment/noctalia-template.nix
-{ config, lib, ... }:
+{ config, lib, osConfig ? null, ... }:
 let
-  hmProgram = config.programs;
+  hmPrograms = config.programs or { };
+  hmPkgs = config.home.packages or [ ];
+
+  osPrograms =
+    if osConfig != null then (osConfig.programs or { }) else { };
+  osPkgs =
+    if osConfig != null then (osConfig.environment.systemPackages or [ ]) else [ ];
+
+  isProgEnabled = progSet: name:
+    lib.attrByPath [ name "enable" ] false progSet;
+
+  hasPkg = pkgList: name:
+    lib.any (p: (p.pname or p.name or "") == name) pkgList;
+
+  isInstalled = name:
+    (isProgEnabled hmPrograms name)
+    || (isProgEnabled osPrograms name)
+    || (hasPkg hmPkgs name)
+    || (hasPkg osPkgs name);
+
   builtinMap = {
-    # cava = hmProgram.cava.enable or false;
-    umbriel = hmProgram.umbriel.enable or false;
-    btop = hmProgram.btop.enable or false;
-    luciole = hmProgram.luciole.enable or false;
-    ghostty = hmProgram.ghostty.enable or false;
+    # cava = isInstalled "cava";
+    umbriel = isInstalled "umbriel";
+    btop = isInstalled "btop";
+    luciole = isInstalled "luciole";
+    ghostty = isInstalled "ghostty";
   };
 
   communityMap = {
     # spicetify-noctalia = false;
-    pywalfox = hmProgram.firefox.enable or false;
-    neovim = true; #TBD figure out how to map this to nvf config 
-    steam = hmProgram.steam.enable or false;
-    fastfetch = hmProgram.fastfetch.enable or false;
+    pywalfox = isInstalled "firefox";
+    neovim = true; #TBD figure out how to enable from a standalone nvf package 
+    discord = (isInstalled "discord") || (isInstalled "vesktop");
+    steam = (isProgEnabled osPrograms "steam") || (hasPkg osPkgs "steam");
+    fastfetch = isInstalled "fastfetch";
     # qbittorrent = false;
-    lazygit = hmProgram.lazygit.enable or false;
-    tmux = hmProgram.tmux.enable or false;
-    yazi = hmProgram.yazi.enable or false;
+    lazygit = isInstalled "lazygit";
+    tmux = isInstalled "tmux";
+    yazi = isInstalled "yazi";
   };
 
   enabledIds =
@@ -27,7 +47,8 @@ let
 
   builtinIds = enabledIds builtinMap;
   communityIds = enabledIds communityMap;
-in {
+in
+{
   programs.noctalia.settings.theme.templates = {
     enable_builtin_templates = lib.mkDefault (builtinIds != [ ]);
     enable_community_templates = lib.mkDefault (communityIds != [ ]);

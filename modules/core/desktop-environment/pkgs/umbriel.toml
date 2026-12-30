@@ -126,8 +126,8 @@ files = []
 # offset_y = 2
 
 # Blur uses a smaller radius than the built-in default.
+xwayland_native_resolution = true
 [appearance.blur]
-radius = 3
 # Share live native blur across a translucent title bar and client background.
 # Requires optimized = false; client-requested blur retains its own region.
 # include_title_bar = true
@@ -273,6 +273,11 @@ numlock_toggle = true
 # should remain available is listed here.
 # Syntax: https://docs.noctalia.dev/umbriel/keybinds/
 # Actions: https://docs.noctalia.dev/umbriel/actions/
+
+[input.cursor]
+
+[input.touchpad]
+natural_scroll = true
 [keybinds]
 
 # Remove an inherited binding (from defaults or an included file) without intercepting the key:
@@ -289,7 +294,6 @@ numlock_toggle = true
 # Override a setting for one binding: https://docs.noctalia.dev/umbriel/actions/#screenshots
 # "Ctrl+Alt+Print" = { action = "screenshot-output --pick --no-save-to-file", repeat = false }
 
-"Mod+Slash" = { action = "cheatsheet-toggle", repeat = false }
 "Mod+Return" = { action = "spawn ghostty", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }

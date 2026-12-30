@@ -3,6 +3,7 @@
   flake.modules.nixos.gaming = { pkgs, ... }: {
     programs.steam = {
       enable = true;
+      package = pkgs.steamWithMillennium;
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;
       localNetworkGameTransfers.openFirewall = true;
