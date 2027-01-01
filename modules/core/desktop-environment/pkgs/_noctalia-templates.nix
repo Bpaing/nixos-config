@@ -30,7 +30,7 @@ let
   };
 
   communityMap = {
-    spicetify-noctalia = isInstalled "spicetify";
+    spotifast = isInstalled "spotifast";
     pywalfox = isInstalled "firefox";
     neovim = true; #TBD figure out how to enable from a standalone nvf package 
     discord = (isInstalled "discord") || (isInstalled "vesktop");

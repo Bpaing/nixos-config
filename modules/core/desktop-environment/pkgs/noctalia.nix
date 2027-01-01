@@ -1,12 +1,16 @@
 # ./modules/core/desktop-environment/pkgs/noctalia.nix
 { inputs, ... }: {
   flake.modules.nixos.noctalia = { config, pkgs, ... }: {
-    home-manager.users.${config.my.username} = {
+    home-manager.users.${config.my.username} = { lib, ... }: {
       imports = [
         inputs.noctalia.homeModules.default
         ./_noctalia-templates.nix
       ];
 
+      home.activation.ensureWallpapersDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        mkdir -p "home/${config.my.username}/Pictures/wallpaper"
+      '';
+      
       programs.noctalia = {
         enable = true;
         systemd.enable = true;

@@ -34,12 +34,8 @@
     umbriel.url = "github:noctalia-dev/umbriel/cachix"; 
     luciole.url = "github:noctalia-dev/luciole/cachix"; 
     
-    
     # neovim
     nvf.url = "github:notashelf/nvf";
-
-    #misc
-    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
   };
 
   outputs = inputs@{ flake-parts, import-tree, ... }:
