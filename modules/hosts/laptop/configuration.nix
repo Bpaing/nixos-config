@@ -7,6 +7,8 @@ in {
     specialArgs = { inherit inputs; };
     modules = [
       ./_files/hardware-configuration.nix
+      ./_files/disko.nix
+      inputs.disko.nixosModules.disko
       inputs.nixos-hardware.nixosModules.framework-13-7040-amd
       inputs.home-manager.nixosModules.home-manager
 

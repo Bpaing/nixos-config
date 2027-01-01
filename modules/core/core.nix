@@ -73,6 +73,7 @@
         isNormalUser = true;
         description = "Brendan";
         extraGroups = [ "networkmanager" "wheel" ];
+        initialPassword = "abc";
       };
     };
   };
