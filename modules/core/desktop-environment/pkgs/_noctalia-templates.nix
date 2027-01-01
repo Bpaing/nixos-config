@@ -40,6 +40,7 @@ let
     lazygit = isInstalled "lazygit";
     tmux = isInstalled "tmux";
     yazi = isInstalled "yazi";
+    papirus-icons = isInstalled "papirus-icon-theme";
   };
 
   enabledIds =

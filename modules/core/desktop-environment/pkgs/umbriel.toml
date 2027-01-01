@@ -28,6 +28,7 @@ files = []
 # https://docs.noctalia.dev/umbriel/getting-started/#session-lock-status
 #
 [general]
+xwayland_native_resolution = true
 # autostart = ["noctalia"]
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
@@ -54,6 +55,7 @@ files = []
 # https://docs.noctalia.dev/umbriel/configuration/#environment
 #
 # [environment]
+# QT_QPA_PLATFORMTHEME = "gtk3"
 # SDL_VIDEODRIVER = "wayland"
 
 # ==============================================================================
@@ -126,8 +128,7 @@ files = []
 # offset_y = 2
 
 # Blur uses a smaller radius than the built-in default.
-xwayland_native_resolution = true
-[appearance.blur]
+# [appearance.blur]
 # Share live native blur across a translucent title bar and client background.
 # Requires optimized = false; client-requested blur retains its own region.
 # include_title_bar = true

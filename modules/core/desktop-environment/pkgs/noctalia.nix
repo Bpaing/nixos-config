@@ -21,15 +21,13 @@
           };
           bar.default = {
             background_opacity = 0.9;
-            center = [ "workspaces" ];
+            center = [ "workspaces" "active_window" ];
             end = [
-              "clock"
               "media"
               "tray"
               "notifications"
               "clipboard"
               "network"
-              "bluetooth"
               "volume"
               "battery"
               "control-center"
@@ -37,10 +35,8 @@
             ];
             font_weight = 200;
             margin_edge = 8;
-            scale = 1.15;
-            start = [ "bar" "wallhaven" "wallpaper" "widget" ];
+            start = [ "clock" "weather" "bar" "wallhaven" "wallpaper" ];
             thickness = 50;
-            widget_spacing = 10;
           };
           control_center = {
             sidebar_section = "none";
@@ -76,7 +72,6 @@
               "noctalia/umbriel-companion"
               "0rz0rz0rz/umbriel-settings"
               "noctalia/wallhaven"
-              "vn1k/icons"
               "dmopp/settings-to-nix"
             ];
             source = [
@@ -116,13 +111,29 @@
             transition = [ "diamond" "disc" "honeycomb" "pixel" ];
           };
           widget = {
+            active_window = {
+              capsule = true;
+              capsule_padding = 15;
+              colorize_icons = true;
+              min_length = 0;
+              title_scroll = "on_hover";
+            };
+            bar.type = "noctalia/umbriel-companion:bar";
             battery.show_label = false;
+            clock.format = "{:%H:%M %a %d %b}";
             media = {
-              artist_first = true;
+              glyph_position = "after";
               hide_when_no_media = true;
+              peek = true;
+              title_scroll = "on_hover";
             };
             network.show_label = false;
+            tray = {
+              colorize_icons = true;
+              drawer = true;
+            };
             volume.show_label = false;
+            wallhaven.type = "noctalia/wallhaven:wallhaven";
             workspaces.show_labels = false;
           };
         };

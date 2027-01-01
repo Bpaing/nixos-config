@@ -69,14 +69,10 @@
       };
 
       # Shared user account
-      my.username = "brendan";
       users.users.${config.my.username} = {
         isNormalUser = true;
         description = "Brendan";
         extraGroups = [ "networkmanager" "wheel" ];
-        packages = with pkgs; [
-          kdePackages.kate
-        ];
       };
     };
   };
