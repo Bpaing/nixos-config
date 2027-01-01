@@ -1,5 +1,5 @@
-# ./modules/shell/zsh.nix
-{ ... } : {
+# ./modules/shell/pkgs/zsh.nix
+{ ... }: {
   flake.modules.nixos.zsh = { config, pkgs, ... } : {
     programs.zsh.enable = true;
 

@@ -12,6 +12,7 @@ in {
       homeManager.nh
       homeManager.yazi
       homeManager.lazygit
+      homeManager.zoxide
     ];
     home.packages = with pkgs; [
       cmatrix

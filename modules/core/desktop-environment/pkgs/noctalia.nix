@@ -66,6 +66,7 @@
             behavior_order = [ "lock" "screen-off" "lock-and-suspend" ];
           };
           location.auto_locate = true;
+          weather.unit = "imperial";
           nightlight = {
             enabled = true;
             temperature_day = 6500;

@@ -14,8 +14,8 @@ in {
       nixos.core
       nixos.desktop-environment
       nixos.diagnostics
+      nixos.shell
       nixos.browser
-      nixos.zsh
       nixos.backup
       nixos.gaming
       nixos.spotify
