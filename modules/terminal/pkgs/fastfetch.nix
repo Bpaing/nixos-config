@@ -3,13 +3,36 @@
   flake.modules.homeManager.fastfetch = { lib, config,... }: {
     programs.fastfetch = {
       enable = true;
+      settings = {
+        display = {
+          key = {
+            type = "both";
+          };
+          separator = "  ";
+        };
+        modules = [
+          "title"
+          "separator"
+          { type = "os"; key = " os"; }
+          { type = "kernel"; key = " kernel"; }
+          { type = "uptime"; key = " uptime"; }
+          { type = "shell"; key = " shell"; }
+          { type = "terminal"; key = " terminal"; }
+          { type = "cpu"; key = " cpu"; }
+          { type = "gpu"; key = " gpu"; }
+          { type = "memory"; key = " memory"; }
+          { type = "disk"; key = " disk"; }
+          {
+            type = "localip";
+            key = " network";
+            showPrefixLen = true;
+            format = "{ipv4} ({ifname})";
+          }
+          "break"
+          "colors"
+        ];
+      };
     };
-    # home.activation.fastfetchConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    #   target="${config.xdg.configHome}/fastfetch/config.jsonc"
-    #   mkdir -p "$(dirname "$target")"
-    #   rm -f "$target"
-    #   install -m 644 ${./fastfetch.jsonc} "$target"
-    # '';
 
     home.shellAliases = {
       ff = "fastfetch";

@@ -7,6 +7,10 @@
         content = {
           type = "gpt";
           partitions = {
+            boot = {
+              type = "EF02"; # grub MBR
+              size = "1M";
+            };
             ESP = {
               type = "EF00";
               size = "1G";

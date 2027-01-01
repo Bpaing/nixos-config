@@ -22,7 +22,7 @@ let
     || (hasPkg osPkgs name);
 
   builtinMap = {
-    # cava = isInstalled "cava";
+    cava = isInstalled "cava";
     umbriel = isInstalled "umbriel";
     btop = isInstalled "btop";
     luciole = isInstalled "luciole";
@@ -30,7 +30,7 @@ let
   };
 
   communityMap = {
-    # spicetify-noctalia = false;
+    spicetify-noctalia = isInstalled "spicetify";
     pywalfox = isInstalled "firefox";
     neovim = true; #TBD figure out how to enable from a standalone nvf package 
     discord = (isInstalled "discord") || (isInstalled "vesktop");

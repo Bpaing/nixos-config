@@ -3,7 +3,7 @@
 let
   inherit (self.modules) homeManager;
 in {
-  flake.modules.homeManager.terminal = {
+  flake.modules.homeManager.terminal = { pkgs, ... }: {
     imports = [
       homeManager.nvf
       homeManager.ghostty
@@ -12,6 +12,10 @@ in {
       homeManager.nh
       homeManager.yazi
       homeManager.lazygit
+    ];
+    home.packages = with pkgs; [
+      cmatrix
+      cava
     ];
   };
 }

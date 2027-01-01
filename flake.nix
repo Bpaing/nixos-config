@@ -3,6 +3,7 @@
   description = "Dendritic NixOS configuration";
 
   inputs = {
+    # project infrastructure
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
         nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     home-manager = {
@@ -36,6 +37,9 @@
     
     # neovim
     nvf.url = "github:notashelf/nvf";
+
+    #misc
+    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
   };
 
   outputs = inputs@{ flake-parts, import-tree, ... }:

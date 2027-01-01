@@ -18,8 +18,8 @@ in {
       nixos.browser
       nixos.zsh
       nixos.backup
-      nixos.entertainment
       nixos.gaming
+      nixos.spotify
       # nixos.hhkb
 
       ({ config, ... }: {
@@ -39,6 +39,7 @@ in {
           homeManager.media
           homeManager.notes
           homeManager.bitwarden
+          homeManager.discord
           # homeManager._3dprint
         ];
       })
