@@ -11,7 +11,7 @@
     };
     disko = {
     	url = "github:nix-community/disko/latest";
-    	disko.inputs.nixpkgs.follows = "nixpkgs";
+    	inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
